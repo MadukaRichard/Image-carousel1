@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image-Carousel</title>
+    <script src="https://kit.fontawesome.com/36ca63db73.js" crossorigin="anonymous"></script>
+    <style>
+         .images-slides {
+            position: relative;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .images-slides img {
+            display: none;
+            width: 100%;
+        }
+
+        .images-slides img.active {
+            display: block;
+        }
+
+        .buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .buttons button {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="buttons">
+        <button class="previous-button"><i class="fa-solid fa-chevron-left"></i></button> 
+        <button class="next-button"><i class="fa-solid fa-chevron-right"></i></button>  
+    </div>
+  <div class="images-slides">
+  
+        <img src="Images/wakanda forever.jpeg" alt="">
+   
+  
+        <img src="Images/Marvel's.jpeg" alt="">
+   
+  
+        <img src="Images/a4e4b67f-24ce-49ba-a021-203f2e49b862.jpeg" alt="">
+    
+  
+        <img src="Images/271f0af6-3909-4d05-bd3c-05bd76dd0021.jpeg" alt="">
+   
+  
+        <img src="Images/3e1b1d1e-b9f4-48ee-8bdb-7e5bae0353ff.jpeg" alt="">
+  </div>
+</body>
+<script>
+      const images = document.querySelectorAll('.images-slides img');
+        const prevBtn = document.querySelector('.previous-button');
+        const nextBtn = document.querySelector('.next-button');
+        let index = 0;
+
+        function showImage(i) {
+            images.forEach(img => img.classList.remove('active'));
+            images[i].classList.add('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            index++;
+            if (index >= images.length) {
+                index = 0; 
+            }
+            showImage(index);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            index--;
+            if (index < 0) {
+                index = images.length - 1; 
+            }
+            showImage(index);
+        });
+</script>
+</html>
